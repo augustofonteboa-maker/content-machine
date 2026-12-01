@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Content Machine · O seu time de conteúdo</title>
+<link rel="icon" href="img/logo.svg" type="image/svg+xml"><title>Content Machine · O seu time de conteúdo</title>
 <style>:root{color-scheme:dark}html,body{background:#121210;color:#F2EEE6}</style>
 
 <meta name="description" content="O Content Machine é um time de conteúdo inteiro morando no seu computador. Ele estuda a sua marca, pesquisa o seu nicho, planeja o mês, escreve os posts, faz a arte e o vídeo. Você só aprova e posta." data-campo="descricao_pagina">
@@ -1801,7 +1801,7 @@ strong.cm-m{font-weight:700;background:linear-gradient(transparent 60%,rgba(240,
 .cm-gar .acoes{justify-content:flex-start!important}
 .cm-selo{position:relative;width:min(320px,70vw);aspect-ratio:1;margin:0 auto;display:grid;place-items:center}
 .cm-selo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.cm-selo-gira{transform-origin:100px 100px;animation:cm-gira 26s linear infinite}
+.cm-selo-gira{transform-box:view-box;transform-origin:100px 100px;animation:cm-gira 26s linear infinite}
 @keyframes cm-gira{to{transform:rotate(360deg)}}
 .cm-selo b{position:relative;font:600 clamp(80px,11vw,120px)/.8 var(--sora);letter-spacing:-.06em;color:#121210;margin-top:-14px}
 .cm-selo small{position:absolute;top:62%;font:600 13px var(--inter);letter-spacing:.2em;text-transform:uppercase;color:#121210}
@@ -1878,7 +1878,7 @@ strong.cm-m{font-weight:700;background:linear-gradient(transparent 60%,rgba(240,
 .cm-luz-mouse{position:relative;overflow:hidden}
 .cm-luz-mouse::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(240,87,61,.16),transparent 60%)}
 .cm-luz-mouse:hover::after{opacity:1}
-.cm-vc>*,.cm-det>*{position:relative;z-index:1}
+.cm-vc>*:not(.cm-vc-n),.cm-det>*{position:relative;z-index:1}.cm-vc-n{z-index:0}
 
 /* inclinação 3D */
 .cm-tilt{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
@@ -1951,6 +1951,25 @@ strong.cm-m{font-weight:700;background:linear-gradient(transparent 60%,rgba(240,
   .cm-leque-c,.cm-capa .cm-capa-frame,.cm-capa-q{transition:none}
 }
 
+
+/* card do crítico: ganchos lidos, os fracos riscados */
+.cm-critico{margin-top:24px;padding:18px;border-radius:16px;background:rgba(242,238,230,.04);border:1px solid rgba(242,238,230,.08);display:flex;flex-direction:column;gap:12px}
+.cm-cr-l{display:flex;align-items:center;gap:14px}
+.cm-cr-b{position:relative;flex:none;width:var(--w);max-width:calc(100% - 44px);height:12px;border-radius:6px;background:rgba(242,238,230,.2)}
+.cm-cr-b i{position:absolute;left:-4px;right:-4px;top:50%;height:2px;margin-top:-1px;background:#F0573D;transform:scaleX(0);transform-origin:0 50%;transition:transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.6s + var(--i) * .25s)}
+.cm-cr-s{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;margin-left:auto;background:rgba(242,238,230,.1);color:#F2EEE6;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(.5s + var(--i) * .25s)}
+.cm-cr-s svg{width:14px;height:14px}
+.cm-cr-corta .cm-cr-b{background:rgba(242,238,230,.08)}
+.cm-cr-corta .cm-cr-s{background:#F0573D;color:#121210}
+.cm-det.in .cm-cr-s,html:not(.js) .cm-cr-s{transform:scale(1)}
+.cm-det.in .cm-cr-corta .cm-cr-b i,html:not(.js) .cm-cr-corta .cm-cr-b i{transform:scaleX(1)}
+.cm-17-b{height:104px}
+.cm-leque-bloco{margin-top:40px!important}
+@media (prefers-reduced-motion:reduce){.cm-cr-s{transform:scale(1);transition:none}.cm-cr-corta .cm-cr-b i{transform:scaleX(1);transition:none}}
+
+.cm-dets{grid-template-columns:repeat(6,minmax(0,1fr))}
+.cm-det,.cm-vc,.cm-17,.cm-critico{min-width:0}
+@media (max-width:900px){.cm-dets{grid-template-columns:minmax(0,1fr)!important}.cm-dets .cm-det{grid-column:1/-1!important}}
 </style>
 
 
@@ -2173,7 +2192,7 @@ strong.cm-m{font-weight:700;background:linear-gradient(transparent 60%,rgba(240,
 <section class="sec lc2 grafite pt" id="detalhes">
   <div class="wrap cm-texto">
     <div class="head"><span class="pill rv"><i></i><span>Os detalhes</span></span><h2 class="rv" style="--d:80">Por que os posts saem com a sua cara</h2><p class="rv" style="--d:140">Antes de qualquer post chegar em você, ele passa por um cuidado que nem agência costuma ter.</p></div>
-    <div class="cm-dets"><article class="cm-det rv" style="--d:0"><span class="cm-det-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Ele sabe o que funciona no seu nicho, com número.</h3><p>Um post com 2 mil curtidas pode ser normal pra um perfil e um fenômeno pra outro. O Espião compara cada post com o normal da própria conta e separa sorte de padrão. Numa pesquisa de novembro de 2026, ele achou um carrossel com 17 vezes o engajamento normal do perfil. A forma desse post vira ideia pra você, e o conteúdo de ninguém é copiado.</p><div class="cm-17" aria-hidden="true"><div class="cm-17-b"><i style="--h:7%"></i><i style="--h:5%"></i><i style="--h:8%"></i><i style="--h:6%"></i><i style="--h:5%"></i><i style="--h:7%"></i><i style="--h:6%"></i><i class="cm-17-top" style="--h:100%"><b>17×</b></i></div><div class="cm-17-l"><span>o normal do perfil</span><span>o carrossel</span></div></div></article><article class="cm-det rv" style="--d:70"><span class="cm-det-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Alguém de fora lê antes de você.</h3><p>Um crítico lê só os ganchos, sem saber o raciocínio de quem escreveu, e corta o que tá fraco ou repetido.</p></article><article class="cm-det rv" style="--d:140"><span class="cm-det-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><h3>Todo post tem um motivo.</h3><p>Cada dia do mês vem com o porquê de estar ali. Se quiser trocar, você sabe o que tá trocando.</p></article><article class="cm-det rv" style="--d:210"><span class="cm-det-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 1.8-1 1.4-2.1-.5-1.3.4-2.4 1.7-2.4H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="11" r="1"/></svg></span><h3>A cara da marca é escolha sua.</h3><p>O visual sai de três caminhos diferentes, e quem escolhe é você.</p></article><article class="cm-det rv" style="--d:280"><span class="cm-det-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span><h3>A sua senha fica com você.</h3><p>O time lê o seu perfil pelo Chrome, onde o seu Instagram já tá aberto. Ele nunca pede senha e nunca posta nada.</p></article></div>
+    <div class="cm-dets"><article class="cm-det rv" style="--d:0"><span class="cm-det-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Ele sabe o que funciona no seu nicho, com número.</h3><p>Um post com 2 mil curtidas pode ser normal pra um perfil e um fenômeno pra outro. O Espião compara cada post com o normal da própria conta e separa sorte de padrão. Numa pesquisa de novembro de 2026, ele achou um carrossel com 17 vezes o engajamento normal do perfil. A forma desse post vira ideia pra você, e o conteúdo de ninguém é copiado.</p><div class="cm-17" aria-hidden="true"><div class="cm-17-b"><i style="--h:7%"></i><i style="--h:5%"></i><i style="--h:8%"></i><i style="--h:6%"></i><i style="--h:5%"></i><i style="--h:7%"></i><i style="--h:6%"></i><i class="cm-17-top" style="--h:100%"><b>17×</b></i></div><div class="cm-17-l"><span>o normal do perfil</span><span>o carrossel</span></div></div></article><article class="cm-det rv" style="--d:70"><span class="cm-det-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Alguém de fora lê antes de você.</h3><p>Um crítico lê só os ganchos, sem saber o raciocínio de quem escreveu, e corta o que tá fraco ou repetido.</p><div class="cm-critico" aria-hidden="true"><div class="cm-cr-l" style="--i:0"><span class="cm-cr-b" style="--w:88%"><i></i></span><span class="cm-cr-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div><div class="cm-cr-l cm-cr-corta" style="--i:1"><span class="cm-cr-b" style="--w:70%"><i></i></span><span class="cm-cr-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></div><div class="cm-cr-l" style="--i:2"><span class="cm-cr-b" style="--w:94%"><i></i></span><span class="cm-cr-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div><div class="cm-cr-l cm-cr-corta" style="--i:3"><span class="cm-cr-b" style="--w:62%"><i></i></span><span class="cm-cr-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></div><div class="cm-cr-l" style="--i:4"><span class="cm-cr-b" style="--w:80%"><i></i></span><span class="cm-cr-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div></div></article><article class="cm-det rv" style="--d:140"><span class="cm-det-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><h3>Todo post tem um motivo.</h3><p>Cada dia do mês vem com o porquê de estar ali. Se quiser trocar, você sabe o que tá trocando.</p></article><article class="cm-det rv" style="--d:210"><span class="cm-det-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 1.8-1 1.4-2.1-.5-1.3.4-2.4 1.7-2.4H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="11" r="1"/></svg></span><h3>A cara da marca é escolha sua.</h3><p>O visual sai de três caminhos diferentes, e quem escolhe é você.</p></article><article class="cm-det rv" style="--d:280"><span class="cm-det-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span><h3>A sua senha fica com você.</h3><p>O time lê o seu perfil pelo Chrome, onde o seu Instagram já tá aberto. Ele nunca pede senha e nunca posta nada.</p></article></div>
   </div>
 </section>
 
@@ -2245,7 +2264,7 @@ strong.cm-m{font-weight:700;background:linear-gradient(transparent 60%,rgba(240,
 
 <!-- ================= BLOCO NOVO · GARANTIA (acrescentado ao modelo, com o ok da iza em 2026-11-30) ================= -->
 <section class="sec lc2 grafite pt" id="garantia">
-  <div class="wrap cm-split cm-split--inv cm-gar"><div class="cm-arte rv" aria-hidden="true"><div class="cm-selo"><svg viewBox="0 0 200 200"><defs><path id="cm-circ" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><circle cx="100" cy="100" r="97" fill="none" stroke="rgba(240,87,61,.35)" stroke-width="1.5" stroke-dasharray="2 6"/><circle cx="100" cy="100" r="66" fill="#F0573D"/><g class="cm-selo-gira"><text font-size="13.5" letter-spacing="4.2" fill="#F2EEE6" font-weight="600"><textPath href="#cm-circ">GARANTIA · 7 DIAS · GARANTIA · 7 DIAS · </textPath></text></g></svg><b>7</b><small>dias</small></div></div><div class="cm-gar-t">
+  <div class="wrap cm-split cm-split--inv cm-gar"><div class="cm-arte rv" aria-hidden="true"><div class="cm-selo"><svg viewBox="0 0 200 200"><defs><path id="cm-circ" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><circle cx="100" cy="100" r="97" fill="none" stroke="rgba(240,87,61,.35)" stroke-width="1.5" stroke-dasharray="2 6"/><circle cx="100" cy="100" r="66" fill="#F0573D"/><g class="cm-selo-gira"><text font-size="13.5" fill="#F2EEE6" font-weight="600" textLength="500" lengthAdjust="spacing"><textPath href="#cm-circ" textLength="500" lengthAdjust="spacing">GARANTIA · 7 DIAS · GARANTIA · 7 DIAS · </textPath></text></g></svg><b>7</b><small>dias</small></div></div><div class="cm-gar-t">
     <div class="head">
       <span class="pill rv"><i></i><span>Garantia de 7 dias</span></span>
       <h2 class="rv" style="--d:80">Sete dias pra ver o time trabalhando</h2>
@@ -3070,13 +3089,13 @@ var fino=matchMedia('(hover: hover) and (pointer: fine)').matches;
   rolar();
   if(selo&&!reduce){
     var seloVis=false;if('IntersectionObserver' in window)new IntersectionObserver(function(es){seloVis=es[0].isIntersecting},{threshold:0}).observe(selo.closest('.cm-selo'));else seloVis=true;
-    (function gira(t){var dt=Math.min(64,t-t0);t0=t;if(!seloVis){requestAnimationFrame(gira);return}vel*=.9;ang=(ang+dt*.012+Math.min(vel,240)*.02)%360;selo.setAttribute('transform','rotate('+ang.toFixed(2)+' 100 100)');requestAnimationFrame(gira)})(t0);
+    (function gira(t){var dt=Math.min(64,t-t0);t0=t;if(!seloVis){requestAnimationFrame(gira);return}vel*=.9;ang=(ang+dt*.012+Math.min(vel,240)*.02)%360;selo.style.transform='rotate('+ang.toFixed(2)+'deg)';requestAnimationFrame(gira)})(t0);
   }
 })();
 
 /* ---- brilho que segue o mouse nos cards ---- */
 if(fino){
-  document.querySelectorAll('.cm-vc,.cm-det,.canal,.cm-col,.cm-org-c').forEach(function(el){
+  document.querySelectorAll('.cm-vc,.cm-det,.cm-col').forEach(function(el){
     el.classList.add('cm-luz-mouse');
     var lq=0,lx=0,ly=0;el.addEventListener('pointermove',function(e){lx=e.clientX;ly=e.clientY;if(lq)return;lq=requestAnimationFrame(function(){lq=0;var r=el.getBoundingClientRect();el.style.setProperty('--mx',(lx-r.left)+'px');el.style.setProperty('--my',(ly-r.top)+'px')})});
   });
