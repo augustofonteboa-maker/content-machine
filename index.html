@@ -1698,14 +1698,6 @@ strong.cm-m{font-weight:700;background:linear-gradient(transparent 60%,rgba(240,
 
 
 
-/* topo: leque com o time (substitui o vídeo, que citava 22 especialistas) */
-.cm-leque{position:relative;height:clamp(220px,26vw,340px);max-width:1100px;margin:72px auto 0}
-.cm-leque-c{position:absolute;left:50%;bottom:0;width:clamp(120px,15vw,200px);aspect-ratio:3/4;border-radius:20px;background:#232220 var(--img) center/cover;border:1px solid rgba(242,238,230,.14);box-shadow:0 40px 70px -30px rgba(0,0,0,.85);--x:calc((var(--k) - 3.5) * clamp(64px,8.6vw,128px));--r:calc((var(--k) - 3.5) * 5deg);--y:calc(((var(--k) - 3.5) * (var(--k) - 3.5)) * 5px);transform:translate(calc(-50% + var(--x)),calc(var(--y) + 40px)) rotate(var(--r));opacity:0;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity 1s;transition-delay:calc(var(--k) * 70ms + 700ms)}
-.cm-leque.in .cm-leque-c,html:not(.js) .cm-leque-c{opacity:1;transform:translate(calc(-50% + var(--x)),var(--y)) rotate(var(--r))}
-.cm-leque-c:nth-child(4),.cm-leque-c:nth-child(5){z-index:2;box-shadow:0 0 0 2px #F0573D,0 40px 80px -30px rgba(240,87,61,.6)}
-@media (max-width:700px){.cm-leque{height:180px;margin-top:40px}.cm-leque-c{width:88px;border-radius:14px;--x:calc((var(--k) - 3.5) * 36px);--r:calc((var(--k) - 3.5) * 4deg)}}
-.cm-split .cm-texto h2:not(.cm-hora){font-size:clamp(30px,3.6vw,48px);text-wrap:balance}
-@media (prefers-reduced-motion:reduce){.cm-leque-c{transition:none;opacity:1;transform:translate(calc(-50% + var(--x)),var(--y)) rotate(var(--r))}}
 /* ==================== 7. RESPIROS E IMAGENS (versão Augusto, 01/12/2026) ====================
    Só estrutura e imagem: nenhum texto da copy mudou.
    .cm-split (texto + arte lado a lado) · .cm-fone (celular do perfil parado) · .cm-busca (o seu perfil x o que postou ontem)
@@ -1836,6 +1828,126 @@ strong.cm-m{font-weight:700;background:linear-gradient(transparent 60%,rgba(240,
   .cm-fab img{transform:none;transition:none}
 }
 
+
+/* ==================== 8. MOVIMENTO E INTERAÇÃO (versão Augusto, rodada 2) ====================
+   .cm-leque (time no topo: passa o mouse, clica, arrasta ou usa as setas) · .cm-capa (capa do produto na oferta)
+   .cm-prog (barra de leitura) · brilho que segue o mouse nos cards · celular e busca que se mexem */
+@property --fy{syntax:'<length>';inherits:false;initial-value:0px}
+.cm-split .cm-texto h2:not(.cm-hora){font-size:clamp(30px,3.6vw,48px);text-wrap:balance}
+
+/* barra de leitura */
+.cm-prog{position:fixed;left:0;right:0;top:0;height:3px;z-index:90;pointer-events:none}
+.cm-prog i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#A3391F,#F0573D,#FFB08A)}
+
+/* leque */
+.cm-leque-bloco{max-width:1100px;margin:64px auto 0}
+.cm-leque{position:relative;height:clamp(300px,30vw,400px);perspective:1400px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.cm-leque.arrastando{cursor:grabbing}
+.cm-leque-palco{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--px,0deg)) rotateY(var(--py,0deg));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.cm-leque-c{position:absolute;left:50%;bottom:24px;width:clamp(130px,15vw,200px);aspect-ratio:3/4;padding:0;border:0;background:none;border-radius:20px;cursor:pointer;transform-origin:50% 100%;transition:transform .75s cubic-bezier(.2,.75,.2,1),opacity .6s,filter .6s;-webkit-tap-highlight-color:transparent}
+.cm-leque-i{position:absolute;inset:0;border-radius:inherit;background:#232220 var(--img) center/cover;border:1px solid rgba(242,238,230,.14);box-shadow:0 40px 70px -30px rgba(0,0,0,.85);animation:cm-bob 4.2s ease-in-out infinite;animation-delay:calc(var(--k) * -.55s);transition:box-shadow .5s,border-color .5s}
+@keyframes cm-bob{50%{translate:0 -7px}}
+.cm-leque-luz{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.cm-leque-luz::before{content:"";position:absolute;top:-20%;bottom:-20%;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-14deg)}
+.cm-leque-c.on .cm-leque-luz::before{animation:cm-luz 1.1s .25s ease-out}
+@keyframes cm-luz{to{left:130%}}
+.cm-leque-c.on .cm-leque-i{border-color:#F0573D;box-shadow:0 0 0 2px #F0573D,0 50px 90px -30px rgba(240,87,61,.65);animation-play-state:paused}
+.cm-leque-c:not(.on):hover{filter:brightness(1.15)}
+.cm-leque-c:focus-visible{outline:none}.cm-leque-c:focus-visible .cm-leque-i{outline:3px solid #F0573D;outline-offset:4px}
+.js .cm-leque-bloco:not(.in) .cm-leque-c{opacity:0!important}
+
+.cm-leque-ctl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:8px}
+.cm-leque-s{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(242,238,230,.18);background:rgba(242,238,230,.05);color:#F2EEE6;cursor:pointer;transition:background .3s,border-color .3s,transform .3s}
+.cm-leque-s:hover{background:#F0573D;border-color:#F0573D;color:#121210;transform:scale(1.06)}
+.cm-leque-s svg{width:20px;height:20px}
+.cm-leque-cap{flex:0 1 460px;min-height:92px;text-align:center}
+.cm-leque-cap em{display:block;font:600 12px var(--inter);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#F0573D}
+.cm-leque-cap b{display:block;margin-top:6px;font:500 22px/1.2 var(--sora);color:#F2EEE6}
+.cm-leque-cap p{margin:6px 0 0;font-size:15px;line-height:1.5;color:rgba(242,238,230,.66)}
+.cm-leque-cap.troca>*{animation:cm-cap .55s cubic-bezier(.2,.7,.2,1) both}
+.cm-leque-cap.troca b{animation-delay:.05s}.cm-leque-cap.troca p{animation-delay:.1s}
+@keyframes cm-cap{from{opacity:0;transform:translateY(10px)}}
+.cm-leque-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.cm-leque-dots i{width:6px;height:6px;border-radius:3px;background:rgba(242,238,230,.2);transition:width .4s,background .4s}
+.cm-leque-dots i.on{width:22px;background:#F0573D}
+
+/* brilho que segue o mouse */
+.cm-luz-mouse{position:relative;overflow:hidden}
+.cm-luz-mouse::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(240,87,61,.16),transparent 60%)}
+.cm-luz-mouse:hover::after{opacity:1}
+.cm-vc>*,.cm-det>*{position:relative;z-index:1}
+
+/* inclinação 3D */
+.cm-tilt{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.cm-arte .cm-fone.cm-tilt{transform:perspective(1000px) rotate(-3deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--fy));animation:cm-flutua 5s ease-in-out infinite}
+@keyframes cm-flutua{50%{--fy:-12px}}
+.cm-ig-g span{transition:filter .4s,transform .4s;cursor:default}
+.cm-ig-g span:not(.cm-ig-vazio):hover{filter:none;transform:scale(1.08);position:relative;z-index:2}
+.js .cm-arte:not(.in) .cm-fone-badge{transform:rotate(4deg) scale(0)}
+.cm-fone-badge{transition:transform .8s cubic-bezier(.3,1.6,.5,1) .7s}
+.cm-lua{animation:cm-lua 6s ease-in-out infinite}
+@keyframes cm-lua{50%{transform:rotate(-20deg) translateY(-8px)}}
+
+/* busca em sequência */
+.cm-busca-bar i{transition:width 1s steps(14) .3s}
+.js .cm-arte:not(.in) .cm-busca-bar i{width:0}
+.cm-perfil{transition:opacity .7s 1.5s,transform .7s 1.5s,box-shadow .5s}
+.js .cm-arte:not(.in) .cm-perfil--voce{opacity:1}
+.js .cm-arte:not(.in) .cm-perfil--outro{opacity:0;transform:translateY(20px) scale(.94)}
+.cm-perfil--outro{transition-delay:2.1s}
+.cm-sai{transition:transform .5s cubic-bezier(.3,1.7,.5,1) 1.6s}.cm-sai--ok{transition-delay:2.7s}
+.js .cm-arte:not(.in) .cm-sai{transform:scale(0)}
+.cm-seta{transition:opacity .5s 1.9s}.js .cm-arte:not(.in) .cm-seta{opacity:0}
+.cm-perfil-g span{transition:transform .4s}
+.cm-perfil-g span:hover{transform:scale(1.07)}
+
+/* fábrica */
+.cm-fab img{will-change:transform}
+.cm-fab-chip{animation:cm-chip 4s ease-in-out infinite}
+@keyframes cm-chip{50%{transform:translateY(-6px)}}
+
+/* capa do produto */
+.cm-capa{position:relative;max-width:900px;margin:48px auto 80px;perspective:1600px}
+.cm-capa-frame{position:relative;border-radius:20px;overflow:hidden;background:#0E0E0C;border:1px solid rgba(242,238,230,.12);box-shadow:0 60px 120px -50px rgba(0,0,0,.9),0 0 120px -30px rgba(240,87,61,.35)}
+.js .cm-capa:not(.in) .cm-capa-frame{transform:perspective(1600px) rotateX(18deg) scale(.94);opacity:.4}
+.cm-capa .cm-capa-frame{transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity 1s}
+.cm-capa-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid rgba(242,238,230,.08)}
+.cm-capa-bar i{width:10px;height:10px;border-radius:50%;background:rgba(242,238,230,.18)}
+.cm-capa-bar i:first-child{background:#F0573D}
+.cm-capa-bar span{margin-left:14px;height:8px;width:34%;border-radius:4px;background:rgba(242,238,230,.1)}
+.cm-capa-img{position:relative;overflow:hidden}
+.cm-capa-img img{display:block;width:100%;height:auto;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.cm-capa:hover .cm-capa-img img{transform:scale(1.04)}
+.cm-capa-luz{position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.16) 48%,transparent 62%);transform:translateX(-100%)}
+.cm-capa.in .cm-capa-luz{animation:cm-varre 1.6s .9s ease-out}
+.cm-capa:hover .cm-capa-luz{animation:cm-varre 1.2s ease-out}
+@keyframes cm-varre{to{transform:translateX(100%)}}
+.cm-capa-q{position:absolute;right:-34px;bottom:-40px;width:clamp(120px,22%,200px);height:auto!important;aspect-ratio:1;object-fit:cover;z-index:2;border-radius:18px;border:3px solid #1C1B18;box-shadow:0 40px 70px -20px rgba(0,0,0,.8);transform:rotate(6deg);transition:transform .9s cubic-bezier(.3,1.4,.5,1) .5s}
+.js .cm-capa:not(.in) .cm-capa-q{transform:rotate(16deg) translate(40px,40px) scale(.7);opacity:0}
+.cm-capa:hover .cm-capa-q{transform:rotate(2deg) translateY(-8px) scale(1.04);transition-delay:0s}
+.cm-co-thumb{display:block;width:88px;height:88px;border-radius:16px;margin:0 auto 14px;object-fit:cover;box-shadow:0 20px 40px -18px rgba(0,0,0,.7);border:1px solid rgba(242,238,230,.14)}
+
+/* selo e 17x */
+.cm-selo{cursor:default}
+.cm-selo-gira{animation:none!important}
+.cm-selo b{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.cm-selo:hover b{transform:scale(1.08)}
+
+@media (max-width:700px){
+  .cm-leque{height:250px}
+  .cm-leque-c{width:120px;border-radius:16px;bottom:16px}
+  .cm-leque-ctl{gap:10px}
+  .cm-leque-s{width:40px;height:40px}
+  .cm-leque-cap{min-height:118px}
+  .cm-leque-cap b{font-size:19px}
+  .cm-capa{margin-bottom:56px}
+  .cm-capa-q{right:-6px;bottom:-30px;width:96px;border-radius:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .cm-leque-i,.cm-arte .cm-fone.cm-tilt,.cm-lua,.cm-fab-chip{animation:none}
+  .cm-leque-c,.cm-capa .cm-capa-frame,.cm-capa-q{transition:none}
+}
+
 </style>
 
 
@@ -1870,6 +1982,7 @@ strong.cm-m{font-weight:700;background:linear-gradient(transparent 60%,rgba(240,
   <a class="btn tl mm-c" href="#planos">Quero o meu time</a>
 </nav>
 
+<div class="cm-prog" aria-hidden="true"><i id="cm-prog"></i></div>
 <main id="inicio">
 <!-- ================= SEÇÃO 1 · HERO (VSL CENTRALIZADA) ================= -->
 <section class="hero pt cm-liq" aria-label="Apresentação" data-liquido>
@@ -1885,7 +1998,7 @@ strong.cm-m{font-weight:700;background:linear-gradient(transparent 60%,rgba(240,
     <h2 class="lead rv cm-escondido" style="--d:60" data-campo="hero_subtitulo"></h2>
     <!-- CONTENT MACHINE · sem vídeo de vendas por enquanto (decisão da iza, 2026-11-30). Para voltar, copie o bloco .vsl de _modelo-original/index.html. -->
     <div class="acoes rv" style="--d:240"><a class="btn lt" href="#planos"><span data-campo="botao_texto">Quero o meu time de conteúdo</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <div class="cm-leque rv" style="--d:380" aria-hidden="true"><span class="cm-leque-c" style="--k:0;--img:url(img/time-2.webp)"></span><span class="cm-leque-c" style="--k:1;--img:url(img/time-3.webp)"></span><span class="cm-leque-c" style="--k:2;--img:url(img/time-4.webp)"></span><span class="cm-leque-c" style="--k:3;--img:url(img/time-1.webp)"></span><span class="cm-leque-c" style="--k:4;--img:url(img/time-5.webp)"></span><span class="cm-leque-c" style="--k:5;--img:url(img/time-6.webp)"></span><span class="cm-leque-c" style="--k:6;--img:url(img/time-7.webp)"></span><span class="cm-leque-c" style="--k:7;--img:url(img/time-8.webp)"></span></div>
+    <div class="cm-leque-bloco rv" style="--d:380"><div class="cm-leque" id="cm-leque" role="group" aria-roledescription="carrossel" aria-label="O seu time"><div class="cm-leque-palco"><button type="button" class="cm-leque-c" data-k="0" data-e="A guia" data-b="A ALYA" data-p="A guia. Sabe onde você parou e diz o próximo passo." aria-label="A ALYA"><span class="cm-leque-i" style="--img:url(img/time-1.webp);--k:0"></span><i class="cm-leque-luz" aria-hidden="true"></i></button><button type="button" class="cm-leque-c" data-k="1" data-e="Especialista 01" data-b="O estrategista de marca" data-p="Lê o seu Instagram, faz no máximo 12 perguntas e monta a base que o time inteiro usa." aria-label="O estrategista de marca"><span class="cm-leque-i" style="--img:url(img/time-2.webp);--k:1"></span><i class="cm-leque-luz" aria-hidden="true"></i></button><button type="button" class="cm-leque-c" data-k="2" data-e="Especialista 02" data-b="O espião" data-p="Pesquisa o seu nicho e mede cada viral contra o normal do próprio perfil, pra separar sorte de padrão." aria-label="O espião"><span class="cm-leque-i" style="--img:url(img/time-3.webp);--k:2"></span><i class="cm-leque-luz" aria-hidden="true"></i></button><button type="button" class="cm-leque-c" data-k="3" data-e="Especialista 03" data-b="A fábrica de ideias" data-p="Entrega lotes de 12 ideias de post, escolhidas entre 30." aria-label="A fábrica de ideias"><span class="cm-leque-i" style="--img:url(img/time-4.webp);--k:3"></span><i class="cm-leque-luz" aria-hidden="true"></i></button><button type="button" class="cm-leque-c" data-k="4" data-e="Especialista 04" data-b="O estrategista de conteúdo" data-p="Monta o mês e explica por que cada post tá ali." aria-label="O estrategista de conteúdo"><span class="cm-leque-i" style="--img:url(img/time-5.webp);--k:4"></span><i class="cm-leque-luz" aria-hidden="true"></i></button><button type="button" class="cm-leque-c" data-k="5" data-e="Especialista 05" data-b="O estúdio" data-p="Escreve cada peça em 3 a 5 minutos, pro Instagram e também pra TikTok, YouTube, LinkedIn, X, Threads e Pinterest." aria-label="O estúdio"><span class="cm-leque-i" style="--img:url(img/time-6.webp);--k:5"></span><i class="cm-leque-luz" aria-hidden="true"></i></button><button type="button" class="cm-leque-c" data-k="6" data-e="Especialista 06" data-b="O Edit Machine" data-p="Faz a arte e edita o vídeo." aria-label="O Edit Machine"><span class="cm-leque-i" style="--img:url(img/time-7.webp);--k:6"></span><i class="cm-leque-luz" aria-hidden="true"></i></button><button type="button" class="cm-leque-c" data-k="7" data-e="Especialista 07" data-b="O analista" data-p="Lê os seus números e diz o que vale repetir." aria-label="O analista"><span class="cm-leque-i" style="--img:url(img/time-8.webp);--k:7"></span><i class="cm-leque-luz" aria-hidden="true"></i></button></div></div><div class="cm-leque-ctl"><button type="button" class="cm-leque-s" data-s="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="cm-leque-cap" aria-live="polite"><em></em><b></b><p></p></div><button type="button" class="cm-leque-s" data-s="1" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="cm-leque-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   </div>
 </section>
 
@@ -2085,13 +2198,14 @@ strong.cm-m{font-weight:700;background:linear-gradient(transparent 60%,rgba(240,
       <h2 class="rv" style="--d:80" data-campo="planos_titulo">Tudo o que vem no Content Machine</h2>
       <p class="rv" style="--d:140" data-campo="planos_texto"><b>Para usar, três coisas:</b> um computador, o Google Chrome e o plano do Claude. O time trabalha dentro do seu Claude, no plano que você assina direto com a Anthropic. O plano Pro, de US$ 20 por mês, já serve.</p>
     </div>
+    <div class="cm-capa rv" aria-hidden="true"><div class="cm-capa-frame"><div class="cm-capa-bar"><i></i><i></i><i></i><span></span></div><div class="cm-capa-img"><img src="img/capa-horizontal.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><i class="cm-capa-luz"></i></div></div><img class="cm-capa-q" src="img/capa-quadrada.webp" width="720" height="720" alt="" loading="lazy" decoding="async"></div>
     <div class="cm-card-oferta rv">
       <div class="cm-co-esq">
         <h3>O que você recebe</h3>
         <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>A ALYA, a sua guia</b> · Você pergunta “onde eu parei?” e ela diz o próximo passo.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Os 7 especialistas do time</b> · Organizados como numa agência: Estrategista de Marca, Espião, Fábrica de Ideias, Estrategista de Conteúdo, Estúdio, Edit Machine e Analista.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>A Caixa-Preta da sua marca</b> · A base que o time inteiro lê antes de criar qualquer coisa.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>O painel</b> · O mês inteiro numa tela: você aprova, pede ajuste e marca o que postou.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Arte e vídeo</b> · Feitos pelo Edit Machine.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Instagram e mais 6 redes</b> · TikTok, YouTube, LinkedIn, X, Threads e Pinterest.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Vídeos curtos mostrando cada passo na tela</b></span></li></ul>
         <p class="cm-co-anual">1 ano de acesso · um pagamento só, sem mensalidade</p>
       </div>
-      <div class="cm-co-dir">
+      <div class="cm-co-dir"><img class="cm-co-thumb" src="img/capa-quadrada.webp" width="720" height="720" alt="Capa do produto Content Machine" loading="lazy" decoding="async">
         <p class="cm-co-nome">Content Machine</p>
         <p class="cm-co-de">12x de</p>
         <p class="cm-co-preco"><small>R$</small>30<sup>,18</sup></p>
@@ -2853,4 +2967,109 @@ addEventListener('scroll',f,{passive:true});f();})();
 })();
 </script>
 
+<script>
+/* ===== 8. MOVIMENTO E INTERAÇÃO (versão Augusto, rodada 2) ===== */
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var fino=matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+/* ---- leque do time ---- */
+(function(){
+  var L=document.getElementById('cm-leque');if(!L)return;
+  var bloco=L.closest('.cm-leque-bloco'),palco=L.querySelector('.cm-leque-palco');
+  var cs=[].slice.call(L.querySelectorAll('.cm-leque-c')),n=cs.length;
+  var cap=bloco.querySelector('.cm-leque-cap'),dots=[].slice.call(bloco.querySelectorAll('.cm-leque-dots i'));
+  var a=0,timer=null,parado=false,visivel=true;
+  function passo(){return innerWidth<700?54:Math.min(118,innerWidth*.085)}
+  function pos(){
+    var sp=passo();
+    cs.forEach(function(c,k){
+      var d=((k-a)%n+n+Math.floor(n/2))%n-Math.floor(n/2),ad=Math.abs(d);
+      var x=d*sp,y=d*d*7,r=d*6,s=d===0?1.14:1-ad*.05,lift=d===0?26:0;
+      c.style.transform='translate(calc(-50% + '+x+'px),'+(y-lift)+'px) rotate('+r+'deg) scale('+s+')';
+      c.style.zIndex=20-ad;
+      c.style.opacity=ad>=4?0:1;
+      c.style.filter=d===0?'none':'brightness('+(1-ad*.12)+') saturate('+(1-ad*.15)+')';
+      c.classList.toggle('on',d===0);
+      c.setAttribute('aria-current',d===0?'true':'false');
+      c.tabIndex=ad>=4?-1:0;
+    });
+    dots.forEach(function(t,k){t.classList.toggle('on',k===a)});
+    var c=cs[a];
+    cap.querySelector('em').textContent=c.dataset.e;
+    cap.querySelector('b').textContent=c.dataset.b;
+    cap.querySelector('p').textContent=c.dataset.p;
+    cap.classList.remove('troca');void cap.offsetWidth;cap.classList.add('troca');
+  }
+  function vai(i){a=((i%n)+n)%n;pos()}
+  function para(){parado=true;clearInterval(timer)}
+  function roda(){clearInterval(timer);if(reduce||parado)return;timer=setInterval(function(){if(visivel&&!document.hidden)vai(a+1)},3200)}
+  cs.forEach(function(c,k){
+    c.addEventListener('click',function(){if(L.dataset.arrastou==='1')return;para();vai(k)});
+    c.addEventListener('focus',function(){para();if(k!==a)vai(k)});
+    if(fino)c.addEventListener('mouseenter',function(){if(arr)return;para();if(k!==a)vai(k)});
+  });
+  bloco.querySelectorAll('.cm-leque-s').forEach(function(b){b.addEventListener('click',function(){para();vai(a+(+b.dataset.s))})});
+  L.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){para();vai(a+1);cs[a].focus()}else if(e.key==='ArrowLeft'){para();vai(a-1);cs[a].focus()}});
+  /* arrastar (mouse e dedo) */
+  var arr=false,x0=0,moveu=0;
+  L.addEventListener('pointerdown',function(e){arr=true;x0=e.clientX;moveu=0;L.dataset.arrastou='0'});
+  addEventListener('pointermove',function(e){if(!arr)return;var dx=e.clientX-x0;if(Math.abs(dx)>48){para();vai(a+(dx<0?1:-1));x0=e.clientX;moveu++;L.dataset.arrastou='1';L.classList.add('arrastando')}});
+  addEventListener('pointerup',function(){arr=false;L.classList.remove('arrastando');setTimeout(function(){L.dataset.arrastou='0'},0)});
+  /* o palco acompanha o mouse */
+  if(fino&&!reduce){
+    var hero=L.closest('section')||L;
+    hero.addEventListener('pointermove',function(e){var r=L.getBoundingClientRect();var px=(e.clientX-(r.left+r.width/2))/r.width,py=(e.clientY-(r.top+r.height/2))/r.height;palco.style.setProperty('--py',(px*10).toFixed(2)+'deg');palco.style.setProperty('--px',(-py*6).toFixed(2)+'deg')});
+    hero.addEventListener('pointerleave',function(){palco.style.setProperty('--py','0deg');palco.style.setProperty('--px','0deg')});
+  }
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){visivel=es[0].isIntersecting},{threshold:.2}).observe(L);
+  addEventListener('resize',pos);
+  vai(0);
+  setTimeout(roda,2600);
+})();
+
+/* ---- barra de leitura + parallax da fábrica + selo que gira com a rolagem ---- */
+(function(){
+  var bar=document.getElementById('cm-prog'),fab=document.querySelector('.cm-fab img'),selo=document.querySelector('.cm-selo-gira');
+  var ultimo=scrollY,vel=0,ang=0,t0=performance.now();
+  function rolar(){
+    var h=document.documentElement.scrollHeight-innerHeight;
+    if(bar)bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';
+    if(fab&&!reduce){var r=fab.parentNode.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){var p=(r.top+r.height/2-innerHeight/2)/innerHeight;fab.style.transform='scale(1.12) translateY('+(p*-40).toFixed(1)+'px)'}}
+  }
+  addEventListener('scroll',function(){vel+=Math.abs(scrollY-ultimo);ultimo=scrollY;rolar()},{passive:true});
+  rolar();
+  if(selo&&!reduce){
+    (function gira(t){var dt=Math.min(64,t-t0);t0=t;vel*=.9;ang=(ang+dt*.012+Math.min(vel,240)*.02)%360;selo.setAttribute('transform','rotate('+ang.toFixed(2)+' 100 100)');requestAnimationFrame(gira)})(t0);
+  }
+})();
+
+/* ---- brilho que segue o mouse nos cards ---- */
+if(fino){
+  document.querySelectorAll('.cm-vc,.cm-det,.canal,.cm-col,.cm-org-c').forEach(function(el){
+    el.classList.add('cm-luz-mouse');
+    el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')});
+  });
+}
+
+/* ---- inclinação 3D no celular, na busca, na capa e no selo ---- */
+document.querySelectorAll('.cm-fone,.cm-busca,.cm-capa-frame,.cm-selo').forEach(function(el){
+  el.classList.add('cm-tilt');
+  if(!fino||reduce)return;
+  var alvo=el.closest('.cm-arte,.cm-capa')||el;
+  alvo.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.setProperty('--ry',(x*14).toFixed(2)+'deg');el.style.setProperty('--rx',(-y*10).toFixed(2)+'deg')});
+  alvo.addEventListener('pointerleave',function(){el.style.setProperty('--ry','0deg');el.style.setProperty('--rx','0deg')});
+});
+
+/* ---- 17x: o número sobe quando o card aparece ---- */
+(function(){
+  var b=document.querySelector('.cm-17-top b');if(!b||reduce||!('IntersectionObserver' in window))return;
+  var card=b.closest('.cm-det');b.textContent='1×';
+  new IntersectionObserver(function(es,o){if(!es[0].isIntersecting)return;o.disconnect();var t0=null;
+    setTimeout(function(){requestAnimationFrame(function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1300);b.textContent=Math.max(1,Math.round(17*(1-Math.pow(1-p,3))))+'×';if(p<1)requestAnimationFrame(f)})},500);
+  },{threshold:.4}).observe(card);
+})();
+})();
+
+</script>
 </body></html>
